@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 英语助教 App 品牌变量 ===== */
+/* 品牌前缀: eng */
+
+/* 种子色 */
+:root {
+  --eng-seed-blue: #4f6ef7;
+  --eng-seed-coral: #ff6b6b;
+  --eng-seed-yellow: #ffd93d;
+  --eng-seed-green: #6bcb77;
+  --eng-seed-purple: #9b72f2;
+  --eng-seed-orange: #ff9f43;
+  --eng-seed-teal: #48dbfb;
+  --eng-seed-pink: #ff6b9d;
+}
+
+/* 亮色主题 */
+:root {
+  --eng-background: #f6f8ff;
+  --eng-foreground: #1a1a2e;
+  --eng-card: #ffffff;
+  --eng-card-foreground: #1a1a2e;
+  --eng-popover: #ffffff;
+  --eng-popover-foreground: #1a1a2e;
+  --eng-primary: #4f6ef7;
+  --eng-primary-foreground: #ffffff;
+  --eng-muted: #e8ecf4;
+  --eng-muted-foreground: #6b7394;
+  --eng-border: #e0e5f0;
+  --eng-input: #ffffff;
+  --eng-ring: #4f6ef7;
+  --eng-radius-sm: 10px;
+  --eng-radius-md: 16px;
+  --eng-radius-lg: 24px;
+}
+
+/* 暗色主题（默认） */
+html.dark {
+  --eng-background: #0f1128;
+  --eng-foreground: #e8ecf4;
+  --eng-card: #1a1d3a;
+  --eng-card-foreground: #e8ecf4;
+  --eng-popover: #1a1d3a;
+  --eng-popover-foreground: #e8ecf4;
+  --eng-primary: #6b85ff;
+  --eng-primary-foreground: #ffffff;
+  --eng-muted: #252850;
+  --eng-muted-foreground: #8b92b0;
+  --eng-border: #2a2e52;
+  --eng-input: #1a1d3a;
+  --eng-ring: #6b85ff;
+}
+
+:root {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background-color: var(--eng-background);
+    color: var(--eng-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Fredoka", "Nunito", sans-serif;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .bounce-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bounce-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(79, 110, 247, 0.25);
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  .pulse-ring {
+    animation: pulse-ring 1.5s ease-out infinite;
+  }
+}
